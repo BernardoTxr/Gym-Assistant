@@ -52,7 +52,7 @@ fun GymAssistantApp(vm: GymViewModel = viewModel()) {
             snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = {
                 if (page is Page.Calendar || page is Page.Analysis) {
-                    NavigationBar(containerColor = SurfaceColor, contentColor = PrimaryText, tonalElevation = 0.dp, modifier = Modifier.height(72.dp)) {
+                    NavigationBar(containerColor = SurfaceColor, contentColor = PrimaryText, tonalElevation = 0.dp) {
                         val colors = NavigationBarItemDefaults.colors(selectedIconColor = PrimaryText, selectedTextColor = PrimaryText,
                             unselectedIconColor = MutedText, unselectedTextColor = MutedText, indicatorColor = SurfaceRaised)
                         NavigationBarItem(selected = page is Page.Calendar, onClick = { page = Page.Calendar }, icon = { Icon(Icons.Default.CalendarMonth, null) }, label = { Text("Calendar") }, colors = colors)

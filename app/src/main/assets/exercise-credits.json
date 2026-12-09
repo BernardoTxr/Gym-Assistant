@@ -1629,5 +1629,241 @@
       "license": "MIT",
       "changes": "Original diagrams created for Gym Assistant."
     }
+  },
+  {
+    "slug": "cable-crossover-high",
+    "name": "Crossover · High",
+    "frames": [
+      {
+        "index": 1,
+        "path": "assets/cable-crossover-high/frame-1.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Gym Assistant contributors",
+          "license": "MIT",
+          "changes": "Original single-cable diagrams created for Gym Assistant."
+        }
+      },
+      {
+        "index": 3,
+        "path": "assets/cable-crossover-high/frame-3.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Gym Assistant contributors",
+          "license": "MIT",
+          "changes": "Original single-cable diagrams created for Gym Assistant."
+        }
+      }
+    ],
+    "attribution": {
+      "creator": "Gym Assistant contributors",
+      "license": "MIT",
+      "changes": "Original single-cable diagrams created for Gym Assistant."
+    }
+  },
+  {
+    "slug": "cable-crossover-middle",
+    "name": "Crossover · Middle",
+    "frames": [
+      {
+        "index": 1,
+        "path": "assets/cable-crossover-middle/frame-1.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Gym Assistant contributors",
+          "license": "MIT",
+          "changes": "Original single-cable diagrams created for Gym Assistant."
+        }
+      },
+      {
+        "index": 3,
+        "path": "assets/cable-crossover-middle/frame-3.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Gym Assistant contributors",
+          "license": "MIT",
+          "changes": "Original single-cable diagrams created for Gym Assistant."
+        }
+      }
+    ],
+    "attribution": {
+      "creator": "Gym Assistant contributors",
+      "license": "MIT",
+      "changes": "Original single-cable diagrams created for Gym Assistant."
+    }
+  },
+  {
+    "slug": "cable-crossover-low",
+    "name": "Crossover · Low",
+    "frames": [
+      {
+        "index": 1,
+        "path": "assets/cable-crossover-low/frame-1.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Gym Assistant contributors",
+          "license": "MIT",
+          "changes": "Original single-cable diagrams created for Gym Assistant."
+        }
+      },
+      {
+        "index": 3,
+        "path": "assets/cable-crossover-low/frame-3.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Gym Assistant contributors",
+          "license": "MIT",
+          "changes": "Original single-cable diagrams created for Gym Assistant."
+        }
+      }
+    ],
+    "attribution": {
+      "creator": "Gym Assistant contributors",
+      "license": "MIT",
+      "changes": "Original single-cable diagrams created for Gym Assistant."
+    }
+  },
+  {
+    "slug": "single-arm-high-cable-curl",
+    "name": "High cable curl",
+    "frames": [
+      {
+        "index": 1,
+        "path": "assets/single-arm-high-cable-curl/frame-1.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Gym Assistant contributors",
+          "license": "MIT",
+          "changes": "Original single-cable diagrams created for Gym Assistant."
+        }
+      },
+      {
+        "index": 3,
+        "path": "assets/single-arm-high-cable-curl/frame-3.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Gym Assistant contributors",
+          "license": "MIT",
+          "changes": "Original single-cable diagrams created for Gym Assistant."
+        }
+      }
+    ],
+    "attribution": {
+      "creator": "Gym Assistant contributors",
+      "license": "MIT",
+      "changes": "Original single-cable diagrams created for Gym Assistant."
+    }
+  },
+  {
+    "id": "exercise-cable-front-raise",
+    "slug": "cable-front-raise",
+    "name": "Cable Front Raise",
+    "exerciseType": "weight_reps",
+    "equipment": "Cable",
+    "primaryMuscle": "Shoulders",
+    "secondaryMuscles": [
+      "Chest"
+    ],
+    "isStretch": false,
+    "frames": [
+      {
+        "index": 1,
+        "path": "assets/cable-front-raise/frame-1.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Bryl Lim",
+          "creatorUrl": "https://bryllim.com",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": {
+            "name": "Everkinetic",
+            "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0008-tension.svg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "changes": "Rasterized on a transparent 512 × 512 canvas, recolored for monochrome display, and vector-traced."
+          }
+        }
+      },
+      {
+        "index": 3,
+        "path": "assets/cable-front-raise/frame-3.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Bryl Lim",
+          "creatorUrl": "https://bryllim.com",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    ],
+    "attribution": {
+      "creator": "Bryl Lim",
+      "creatorUrl": "https://bryllim.com",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": {
+        "name": "Everkinetic",
+        "url": "https://github.com/everkinetic/data/blob/main/dist/svg/0008-tension.svg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Rasterized on a transparent 512 × 512 canvas, recolored for monochrome display, and vector-traced."
+      }
+    },
+    "frame_note": "Source frame 3 is displayed as the start and source frame 1 as the finish."
+  },
+  {
+    "slug": "overhead-cable-triceps-extension",
+    "name": "Overhead cable triceps extension",
+    "frames": [
+      {
+        "index": 1,
+        "path": "assets/overhead-cable-triceps-extension/frame-1.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Gym Assistant contributors",
+          "license": "MIT",
+          "changes": "Original high-pulley cable diagram created for Gym Assistant."
+        }
+      },
+      {
+        "index": 3,
+        "path": "assets/overhead-cable-triceps-extension/frame-3.svg",
+        "width": 512,
+        "height": 512,
+        "format": "svg",
+        "attribution": {
+          "creator": "Gym Assistant contributors",
+          "license": "MIT",
+          "changes": "Original high-pulley cable diagram created for Gym Assistant."
+        }
+      }
+    ],
+    "attribution": {
+      "creator": "Gym Assistant contributors",
+      "license": "MIT",
+      "changes": "Original high-pulley cable diagram created for Gym Assistant."
+    }
   }
 ]

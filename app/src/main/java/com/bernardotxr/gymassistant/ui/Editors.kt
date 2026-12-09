@@ -45,7 +45,8 @@ fun GymEditor(previous: SessionWithExercises?, onBack: () -> Unit, onSave: (Map<
     var muscle by remember { mutableStateOf("All") }
     val selected = remember(previous?.session?.id) { mutableStateMapOf<String, Int>().apply { previous?.exercises?.forEach { put(it.exerciseId, it.sets) } } }
     var details by remember { mutableStateOf<Exercise?>(null) }
-    val visible = remember(muscle) { Catalog.exercises.filter { muscle == "All" || it.muscle == muscle } }
+    val available = remember(previous) { Catalog.withPreviouslyLogged(previous?.exercises.orEmpty()) }
+    val visible = remember(muscle, available) { available.filter { muscle == "All" || it.muscle == muscle } }
     Column(Modifier.fillMaxSize().padding(top = 12.dp)) {
         EditorHeader("Gym", onBack)
         Text("Choose exercises", modifier = Modifier.padding(start = 22.dp, top = 7.dp, bottom = 10.dp), style = MaterialTheme.typography.bodyMedium, color = SecondaryText)
@@ -102,7 +103,7 @@ private fun ExerciseCard(exercise: Exercise, sets: Int, onInfo: () -> Unit, onCh
                 Icon(Icons.Default.Info, "View exercise", modifier = Modifier.align(Alignment.TopEnd).size(18.dp), tint = MutedText)
             }
             Spacer(Modifier.height(5.dp))
-            Text(exercise.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(exercise.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(exercise.equipment, style = MaterialTheme.typography.labelSmall, color = SecondaryText, maxLines = 1)
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {

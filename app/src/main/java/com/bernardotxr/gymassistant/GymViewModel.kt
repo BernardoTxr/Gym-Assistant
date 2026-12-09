@@ -26,8 +26,9 @@ class GymViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun saveGym(date: LocalDate, previous: SessionWithExercises?, selected: Map<String, Int>) = work {
         val id = previous?.session?.id ?: UUID.randomUUID().toString()
+        val available = Catalog.withPreviouslyLogged(previous?.exercises.orEmpty()).associateBy { it.id }
         val entries = selected.filterValues { it in 1..999 }.mapNotNull { (key, sets) ->
-            Catalog.byId[key]?.let { SessionExerciseEntity(id, it.id, it.name, it.muscle, sets) }
+            available[key]?.let { SessionExerciseEntity(id, it.id, it.name, it.muscle, sets) }
         }
         require(entries.isNotEmpty())
         db.withTransaction {
