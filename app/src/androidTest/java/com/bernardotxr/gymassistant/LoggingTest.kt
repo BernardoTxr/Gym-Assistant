@@ -3,6 +3,7 @@ package com.bernardotxr.gymassistant
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,6 +18,8 @@ class LoggingTest {
         app.waitUntil(10000) { app.onAllNodesWithContentDescription("Delete Volleyball session").fetchSemanticsNodes().isNotEmpty() }
 
         app.onNodeWithText("Weight").performClick()
+        app.waitForIdle()
+        InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/gym-weight.png").close()
         app.waitUntil(10000) { app.onAllNodesWithTag("weight_input").fetchSemanticsNodes().isNotEmpty() }
         app.onNodeWithTag("weight_input").performTextInput("82.3")
         app.onNodeWithText("Save").performClick()
