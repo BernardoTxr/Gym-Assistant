@@ -1,7 +1,9 @@
 package com.bernardotxr.gymassistant
 
 import android.os.Bundle
+import android.graphics.Color
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.bernardotxr.gymassistant.ui.GymAssistantApp
@@ -9,7 +11,10 @@ import com.bernardotxr.gymassistant.ui.GymAssistantApp
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         setContent { GymAssistantApp() }
     }
 }

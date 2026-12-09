@@ -13,25 +13,24 @@ class LoggingTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
     @Test fun logsWeightAndSessionsAndShowsAnalysis() {
-        app.onNodeWithText("Session").performClick()
+      try {
+        app.onNodeWithText("Session").performScrollTo().performClick()
         app.onNodeWithText("Volleyball").performClick()
         app.waitUntil(10000) { app.onAllNodesWithContentDescription("Delete Volleyball session").fetchSemanticsNodes().isNotEmpty() }
 
-        app.onNodeWithText("Weight").performClick()
-        app.waitForIdle()
-        InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/gym-weight.png").close()
+        app.onNodeWithText("Weight").performScrollTo().performClick()
         app.waitUntil(10000) { app.onAllNodesWithTag("weight_input").fetchSemanticsNodes().isNotEmpty() }
         app.onNodeWithTag("weight_input").performTextInput("82.3")
         app.onNodeWithText("Save").performClick()
         app.waitUntil(10000) { app.onAllNodesWithText("82.3 kg").fetchSemanticsNodes().isNotEmpty() }
 
-        app.onNodeWithText("Session").performClick()
+        app.onNodeWithText("Session").performScrollTo().performClick()
         app.onNodeWithText("Gym").performClick()
         app.onAllNodesWithContentDescription("Add set").onFirst().performClick()
         app.onNodeWithText("Save · 1 exercise · 1 set").performClick()
         app.waitUntil(10000) { app.onAllNodesWithContentDescription("Delete Gym session").fetchSemanticsNodes().isNotEmpty() }
 
-        app.onNodeWithText("Session").performClick()
+        app.onNodeWithText("Session").performScrollTo().performClick()
         app.onNodeWithText("Cardio").performClick()
         app.onNodeWithTag("minutes_input").performTextInput("30")
         app.onNodeWithTag("distance_input").performScrollTo().performTextInput("5")
@@ -42,5 +41,9 @@ class LoggingTest {
         app.waitUntil(10000) { app.onAllNodesWithText("82.3 kg").fetchSemanticsNodes().isNotEmpty() }
         app.onNodeWithText("Cardio").performClick()
         app.onNodeWithText("5 km").assertExists()
+      } catch (failure: Throwable) {
+        InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/gym-weight.png").close()
+        throw failure
+      }
     }
 }

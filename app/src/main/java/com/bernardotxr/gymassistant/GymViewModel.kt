@@ -21,10 +21,10 @@ class GymViewModel(application: Application) : AndroidViewModel(application) {
     private val _notice = MutableStateFlow<String?>(null)
     val notice = _notice.asStateFlow()
     fun clearNotice() { _notice.value = null }
-    private fun work(message: String, action: suspend () -> Unit) = viewModelScope.launch {
-        try { action(); _notice.value = message } catch (_: Exception) { _notice.value = "Something went wrong. Please try again." }
+    private fun work(message: String? = null, action: suspend () -> Unit) = viewModelScope.launch {
+        try { action(); if (message != null) _notice.value = message } catch (_: Exception) { _notice.value = "Something went wrong. Please try again." }
     }
-    fun saveGym(date: LocalDate, previous: SessionWithExercises?, selected: Map<String, Int>) = work("Session saved") {
+    fun saveGym(date: LocalDate, previous: SessionWithExercises?, selected: Map<String, Int>) = work {
         val id = previous?.session?.id ?: UUID.randomUUID().toString()
         val entries = selected.filterValues { it in 1..999 }.mapNotNull { (key, sets) ->
             Catalog.byId[key]?.let { SessionExerciseEntity(id, it.id, it.name, it.muscle, sets) }
@@ -35,18 +35,18 @@ class GymViewModel(application: Application) : AndroidViewModel(application) {
             dao.putExercises(entries)
         }
     }
-    fun saveCardio(date: LocalDate, previous: SessionWithExercises?, type: String, seconds: Long, meters: Long) = work("Session saved") {
+    fun saveCardio(date: LocalDate, previous: SessionWithExercises?, type: String, seconds: Long, meters: Long) = work {
         require(type == ActivityType.RUN || type == ActivityType.BIKE)
         require(seconds > 0 && meters > 0)
         val id = previous?.session?.id ?: UUID.randomUUID().toString()
         dao.putSession(SessionEntity(id, date.toString(), type, seconds, meters, previous?.session?.createdAt ?: System.currentTimeMillis()))
     }
-    fun saveVolley(date: LocalDate) = work("Volleyball added") {
+    fun saveVolley(date: LocalDate) = work {
         dao.putSession(SessionEntity(UUID.randomUUID().toString(), date.toString(), ActivityType.VOLLEY))
     }
-    fun deleteSession(id: String) = work("Session deleted") { dao.deleteSession(id) }
-    fun saveWeight(date: LocalDate, grams: Long) = work("Weight saved") { require(grams > 0); dao.putWeight(WeightEntity(date.toString(), grams)) }
-    fun deleteWeight(date: LocalDate) = work("Weight deleted") { dao.deleteWeight(date.toString()) }
+    fun deleteSession(id: String) = work { dao.deleteSession(id) }
+    fun saveWeight(date: LocalDate, grams: Long) = work { require(grams > 0); dao.putWeight(WeightEntity(date.toString(), grams)) }
+    fun deleteWeight(date: LocalDate) = work { dao.deleteWeight(date.toString()) }
     fun exportTo(uri: Uri) = work("Backup exported") {
         val json = withContext(Dispatchers.IO) { db.withTransaction { Backup.encode(dao.getSessions(), dao.getWeights()) } }
         withContext(Dispatchers.IO) {
