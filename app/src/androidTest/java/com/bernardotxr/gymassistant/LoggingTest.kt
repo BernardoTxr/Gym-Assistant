@@ -17,7 +17,8 @@ class LoggingTest {
         app.waitUntil(10000) { app.onAllNodesWithContentDescription("Delete Volleyball session").fetchSemanticsNodes().isNotEmpty() }
 
         app.onNodeWithText("Weight").performClick()
-        app.onNodeWithText("kg").performTextInput("82.3")
+        app.waitUntil(10000) { app.onAllNodesWithTag("weight_input").fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithTag("weight_input").performTextInput("82.3")
         app.onNodeWithText("Save").performClick()
         app.waitUntil(10000) { app.onAllNodesWithText("82.3 kg").fetchSemanticsNodes().isNotEmpty() }
 
@@ -29,8 +30,8 @@ class LoggingTest {
 
         app.onNodeWithText("Session").performClick()
         app.onNodeWithText("Cardio").performClick()
-        app.onNodeWithText("Minutes").performTextInput("30")
-        app.onNodeWithText("Kilometres").performScrollTo().performTextInput("5")
+        app.onNodeWithTag("minutes_input").performTextInput("30")
+        app.onNodeWithTag("distance_input").performScrollTo().performTextInput("5")
         app.onNodeWithText("6:00 /km").assertExists()
         app.onNodeWithText("Save session").performScrollTo().performClick()
         app.waitUntil(10000) { app.onAllNodesWithContentDescription("Delete Run session").fetchSemanticsNodes().isNotEmpty() }

@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -183,7 +184,7 @@ fun WeightDialog(weight: WeightEntity?, onDismiss: () -> Unit, onSave: (Long) ->
     val grams = Metrics.weightGrams(input)
     AlertDialog(onDismissRequest = onDismiss, containerColor = SurfaceColor, title = { Text("Weight") }, text = {
         OutlinedTextField(value = input, onValueChange = { input = it }, singleLine = true, label = { Text("kg") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth().testTag("weight_input"))
     }, confirmButton = { TextButton(enabled = grams != null, onClick = { grams?.let(onSave) }) { Text("Save") } },
         dismissButton = {
             Row { if (weight != null) TextButton(onClick = onDelete) { Text("Delete") }; TextButton(onClick = onDismiss) { Text("Cancel") } }

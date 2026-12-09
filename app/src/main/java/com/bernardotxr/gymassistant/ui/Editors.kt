@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -150,7 +151,7 @@ fun CardioEditor(previous: SessionWithExercises?, onBack: () -> Unit, onSave: (S
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedTextField(value = minutes, onValueChange = { if (it.all(Char::isDigit)) minutes = it }, label = { Text("Minutes") }, singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.weight(1f))
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.weight(1f).testTag("minutes_input"))
             OutlinedTextField(value = seconds, onValueChange = { if (it.length <= 2 && it.all(Char::isDigit)) seconds = it }, label = { Text("Seconds") }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.weight(1f))
         }
@@ -158,7 +159,7 @@ fun CardioEditor(previous: SessionWithExercises?, onBack: () -> Unit, onSave: (S
         Text("DISTANCE", style = MaterialTheme.typography.labelSmall, color = SecondaryText)
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(value = distance, onValueChange = { distance = it }, label = { Text("Kilometres") }, singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth().testTag("distance_input"))
         Spacer(Modifier.height(20.dp))
         if (valid) {
             Surface(color = SurfaceColor, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {

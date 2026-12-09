@@ -1,6 +1,7 @@
 package com.bernardotxr.gymassistant.ui
 
 import android.net.Uri
+import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -11,6 +12,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -29,6 +31,7 @@ private sealed interface Page {
 @Composable
 fun GymAssistantApp(vm: GymViewModel = viewModel()) {
     GymTheme {
+        val context = LocalContext.current
         val sessions by vm.sessions.collectAsStateWithLifecycle()
         val weights by vm.weights.collectAsStateWithLifecycle()
         val notice by vm.notice.collectAsStateWithLifecycle()
@@ -104,7 +107,10 @@ fun GymAssistantApp(vm: GymViewModel = viewModel()) {
                     ChoiceRow(Icons.Default.FileDownload, "Export backup") { showSettings = false; export.launch("Gym-Assistant-backup.json") }
                     ChoiceRow(Icons.Default.FileUpload, "Import backup") { showSettings = false; confirmImport = true }
                     Spacer(Modifier.height(8.dp))
-                    Text("Exercise illustrations: Everkinetic and Bryl Lim, CC BY-SA 4.0.", style = MaterialTheme.typography.bodySmall, color = SecondaryText)
+                    Text("Illustrations: Everkinetic and Bryl Lim, CC BY-SA 4.0.", style = MaterialTheme.typography.bodySmall, color = SecondaryText)
+                    TextButton(onClick = {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://creativecommons.org/licenses/by-sa/4.0/")))
+                    }) { Text("Illustration license ↗", style = MaterialTheme.typography.bodySmall) }
                 }
             }, confirmButton = { TextButton(onClick = { showSettings = false }) { Text("Close") } })
         }
