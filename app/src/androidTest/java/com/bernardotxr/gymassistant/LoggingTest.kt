@@ -1,0 +1,42 @@
+package com.bernardotxr.gymassistant
+
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class LoggingTest {
+    @get:Rule val app = createAndroidComposeRule<MainActivity>()
+
+    @Test fun logsWeightAndSessionsAndShowsAnalysis() {
+        app.onNodeWithText("Session").performClick()
+        app.onNodeWithText("Volleyball").performClick()
+        app.waitUntil(10000) { app.onAllNodesWithContentDescription("Delete Volleyball session").fetchSemanticsNodes().isNotEmpty() }
+
+        app.onNodeWithText("Weight").performClick()
+        app.onNodeWithText("kg").performTextInput("82.3")
+        app.onNodeWithText("Save").performClick()
+        app.waitUntil(10000) { app.onAllNodesWithText("82.3 kg").fetchSemanticsNodes().isNotEmpty() }
+
+        app.onNodeWithText("Session").performClick()
+        app.onNodeWithText("Gym").performClick()
+        app.onAllNodesWithContentDescription("Add set").onFirst().performClick()
+        app.onNodeWithText("Save · 1 exercise · 1 set").performClick()
+        app.waitUntil(10000) { app.onAllNodesWithContentDescription("Delete Gym session").fetchSemanticsNodes().isNotEmpty() }
+
+        app.onNodeWithText("Session").performClick()
+        app.onNodeWithText("Cardio").performClick()
+        app.onNodeWithText("Minutes").performTextInput("30")
+        app.onNodeWithText("Kilometres").performTextInput("5")
+        app.onNodeWithText("6:00 /km").assertExists()
+        app.onNodeWithText("Save session").performScrollTo().performClick()
+        app.waitUntil(10000) { app.onAllNodesWithContentDescription("Delete Run session").fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithText("Analysis").performClick()
+        app.waitUntil(10000) { app.onAllNodesWithText("82.3 kg").fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithText("Cardio").performClick()
+        app.onNodeWithText("5 km").assertExists()
+    }
+}

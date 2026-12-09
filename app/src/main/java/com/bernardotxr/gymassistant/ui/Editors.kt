@@ -52,7 +52,7 @@ fun GymEditor(previous: SessionWithExercises?, onBack: () -> Unit, onSave: (Map<
             (listOf("All") + Catalog.muscles).forEach { category ->
                 FilterChip(selected = muscle == category, onClick = { muscle = category }, label = { Text(category) },
                     shape = RoundedCornerShape(50), colors = FilterChipDefaults.filterChipColors(selectedContainerColor = PrimaryText, selectedLabelColor = Background,
-                        containerColor = Surface, labelColor = SecondaryText), border = null)
+                        containerColor = SurfaceColor, labelColor = SecondaryText), border = null)
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -67,13 +67,13 @@ fun GymEditor(previous: SessionWithExercises?, onBack: () -> Unit, onSave: (Map<
         Surface(color = Background, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 20.dp).padding(top = 8.dp, bottom = 16.dp)) {
                 Button(onClick = { onSave(selected.toMap()) }, enabled = selected.isNotEmpty(), modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)) {
-                    Text(if (selected.isEmpty()) "Select an exercise" else "Save · ${selected.size} exercises · ${selected.values.sum()} sets", fontWeight = FontWeight.SemiBold)
+                    Text(if (selected.isEmpty()) "Select an exercise" else "Save · ${selected.size} ${if (selected.size == 1) "exercise" else "exercises"} · ${selected.values.sum()} ${if (selected.values.sum() == 1) "set" else "sets"}", fontWeight = FontWeight.SemiBold)
                 }
             }
         }
     }
     details?.let { e ->
-        AlertDialog(onDismissRequest = { details = null }, containerColor = Surface, title = { Text(e.name) },
+        AlertDialog(onDismissRequest = { details = null }, containerColor = SurfaceColor, title = { Text(e.name) },
             text = {
                 Column {
                     Text("${e.muscle}  ·  ${e.equipment}", color = SecondaryText, style = MaterialTheme.typography.bodySmall)
@@ -93,7 +93,7 @@ fun GymEditor(previous: SessionWithExercises?, onBack: () -> Unit, onSave: (Map<
 
 @Composable
 private fun ExerciseCard(exercise: Exercise, sets: Int, onInfo: () -> Unit, onChange: (Int) -> Unit) {
-    Surface(color = if (sets > 0) SurfaceRaised else Surface, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth(),
+    Surface(color = if (sets > 0) SurfaceRaised else SurfaceColor, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth(),
         border = if (sets > 0) BorderStroke(1.dp, SecondaryText) else null) {
         Column(Modifier.padding(10.dp)) {
             Box(Modifier.fillMaxWidth().height(105.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onInfo), contentAlignment = Alignment.Center) {
@@ -115,7 +115,7 @@ private fun ExerciseCard(exercise: Exercise, sets: Int, onInfo: () -> Unit, onCh
 
 @Composable
 private fun SmallCounterButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, enabled: Boolean = true, onClick: () -> Unit) {
-    IconButton(onClick = onClick, enabled = enabled, modifier = Modifier.size(36.dp).clip(CircleShape).background(if (enabled) Border else Surface)) {
+    IconButton(onClick = onClick, enabled = enabled, modifier = Modifier.size(36.dp).clip(CircleShape).background(if (enabled) Border else SurfaceColor)) {
         Icon(icon, label, Modifier.size(18.dp), tint = if (enabled) PrimaryText else MutedText)
     }
 }
@@ -137,7 +137,7 @@ fun CardioEditor(previous: SessionWithExercises?, onBack: () -> Unit, onSave: (S
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             listOf(ActivityType.RUN, ActivityType.BIKE).forEach { option ->
                 val chosen = type == option
-                Surface(onClick = { type = option }, color = if (chosen) PrimaryText else Surface, contentColor = if (chosen) Background else SecondaryText,
+                Surface(onClick = { type = option }, color = if (chosen) PrimaryText else SurfaceColor, contentColor = if (chosen) Background else SecondaryText,
                     shape = RoundedCornerShape(16.dp), modifier = Modifier.weight(1f)) {
                     Column(Modifier.padding(vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(activityIcon(option), null, Modifier.size(28.dp)); Spacer(Modifier.height(7.dp)); Text(activityName(option), fontWeight = FontWeight.SemiBold)
@@ -161,7 +161,7 @@ fun CardioEditor(previous: SessionWithExercises?, onBack: () -> Unit, onSave: (S
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(20.dp))
         if (valid) {
-            Surface(color = Surface, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+            Surface(color = SurfaceColor, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(18.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Column { Text("PACE", color = SecondaryText, style = MaterialTheme.typography.labelSmall); Text("${Metrics.pace(duration!!, meters!!)} /km", style = MaterialTheme.typography.titleLarge) }
                     if (type == ActivityType.BIKE) Column(horizontalAlignment = Alignment.End) {

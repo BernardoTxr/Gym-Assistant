@@ -26,7 +26,7 @@ object Catalog {
         Exercise("leg-press", "Leg press", "Quads", "Machine"),
         Exercise("bodyweight-squat", "Squat", "Quads", "Bodyweight"),
         Exercise("forward-lunge", "Forward lunge", "Quads", "Bodyweight"),
-        Exercise("towel-hamstring-curl", "Sliding hamstring curl", "Hamstrings", "Bodyweight"),
+        Exercise("towel-hamstring-curl", "Sliding hamstring curl", "Hamstrings", "Towel"),
         Exercise("back-extension", "Back extension", "Lower back", "Bench"),
         Exercise("glute-bridge", "Glute bridge", "Glutes", "Bodyweight"),
         Exercise("hip-abduction-machine", "Hip abduction", "Glutes", "Machine"),

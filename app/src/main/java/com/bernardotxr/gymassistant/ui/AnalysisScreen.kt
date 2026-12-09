@@ -8,6 +8,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.contentDescription
@@ -45,7 +46,7 @@ fun AnalysisScreen(sessions: List<SessionWithExercises>, weights: List<WeightEnt
             listOf("Weight", "Cardio", "Gym").forEach { label ->
                 val selected = page == label
                 Surface(onClick = { page = label }, shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f),
-                    color = if (selected) PrimaryText else Surface, contentColor = if (selected) Background else SecondaryText) {
+                    color = if (selected) PrimaryText else SurfaceColor, contentColor = if (selected) Background else SecondaryText) {
                     Box(Modifier.padding(vertical = 11.dp), contentAlignment = Alignment.Center) { Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold) }
                 }
             }
@@ -135,7 +136,7 @@ private fun CardioAnalysis(sessions: List<SessionWithExercises>) {
     Spacer(Modifier.height(10.dp))
     entries.asReversed().take(20).forEach { item ->
         val s = item.session
-        Surface(color = Surface, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 7.dp)) {
+        Surface(color = SurfaceColor, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 7.dp)) {
             Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Column { Text(LocalDate.parse(s.date).format(DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH))); Text("${Metrics.duration(s.durationSeconds ?: 0)}  ·  ${Metrics.km(s.distanceMeters ?: 0)} km", color = SecondaryText, style = MaterialTheme.typography.bodySmall) }
                 Text("${Metrics.pace(s.durationSeconds ?: 0, s.distanceMeters ?: 0)} /km", color = SecondaryText, style = MaterialTheme.typography.bodySmall)
@@ -151,7 +152,7 @@ private fun GymAnalysis(sessions: List<SessionWithExercises>) {
     SectionTitle("Muscle groups", "Sets by primary muscle")
     Spacer(Modifier.height(12.dp))
     if (sets.isEmpty()) { EmptyChart("No gym sessions yet"); return }
-    Surface(color = Surface, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+    Surface(color = SurfaceColor, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             val maxSets = sets.maxOf { it.second }.coerceAtLeast(1)
             sets.forEach { (name, count) ->
@@ -182,14 +183,14 @@ private fun ActivitySummary(sessions: List<SessionWithExercises>) {
 
 @Composable
 private fun StatCard(label: String, value: String, modifier: Modifier = Modifier) {
-    Surface(color = Surface, shape = RoundedCornerShape(16.dp), modifier = modifier) {
+    Surface(color = SurfaceColor, shape = RoundedCornerShape(16.dp), modifier = modifier) {
         Column(Modifier.padding(14.dp)) { Text(label, color = SecondaryText, style = MaterialTheme.typography.labelSmall, maxLines = 1); Spacer(Modifier.height(6.dp)); Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1) }
     }
 }
 
 @Composable
 private fun EmptyChart(text: String) {
-    Surface(color = Surface, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+    Surface(color = SurfaceColor, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
         Box(Modifier.height(145.dp), contentAlignment = Alignment.Center) { Text(text, color = MutedText, style = MaterialTheme.typography.bodyMedium) }
     }
 }
@@ -207,7 +208,7 @@ private fun LineChart(points: List<ChartPoint>, unit: String) {
     val low = minY - spread * 0.15; val high = maxY + spread * 0.15
     val first = points.minOf { it.date }; val last = points.maxOf { it.date }
     val days = ChronoUnit.DAYS.between(first, last).coerceAtLeast(1)
-    Surface(color = Surface, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+    Surface(color = SurfaceColor, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(chartValue(maxY, unit), color = SecondaryText, style = MaterialTheme.typography.labelSmall)

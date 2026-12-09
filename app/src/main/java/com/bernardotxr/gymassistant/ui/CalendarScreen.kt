@@ -68,7 +68,7 @@ fun CalendarScreen(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 14.dp, bottom = 24.dp)) {
         AppHeader("Calendar", onSettings)
         Spacer(Modifier.height(20.dp))
-        Surface(color = Surface, shape = RoundedCornerShape(22.dp), modifier = Modifier.fillMaxWidth()) {
+        Surface(color = SurfaceColor, shape = RoundedCornerShape(22.dp), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 12.dp, vertical = 13.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(month.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)), modifier = Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -130,7 +130,7 @@ fun CalendarScreen(
                 Spacer(Modifier.height(8.dp))
             }
             if (weight != null) {
-                Surface(onClick = onWeight, shape = RoundedCornerShape(15.dp), color = Surface, modifier = Modifier.fillMaxWidth()) {
+                Surface(onClick = onWeight, shape = RoundedCornerShape(15.dp), color = SurfaceColor, modifier = Modifier.fillMaxWidth()) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.MonitorWeight, null, tint = SecondaryText); Spacer(Modifier.width(14.dp))
                         Text("Weight", modifier = Modifier.weight(1f)); Text("${Metrics.kg(weight.grams)} kg", color = SecondaryText)
@@ -166,7 +166,7 @@ private fun SessionRow(item: SessionWithExercises, onClick: () -> Unit, onDelete
         ActivityType.RUN, ActivityType.BIKE -> "${Metrics.duration(s.durationSeconds ?: 0)}  ·  ${Metrics.km(s.distanceMeters ?: 0)} km"
         else -> "Recorded"
     }
-    Surface(color = Surface, shape = RoundedCornerShape(15.dp), modifier = Modifier.fillMaxWidth()) {
+    Surface(color = SurfaceColor, shape = RoundedCornerShape(15.dp), modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f).clickable(onClick = onClick).padding(start = 14.dp, top = 13.dp, bottom = 13.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(activityIcon(s.type), null, tint = SecondaryText); Spacer(Modifier.width(14.dp))
@@ -181,7 +181,7 @@ private fun SessionRow(item: SessionWithExercises, onClick: () -> Unit, onDelete
 fun WeightDialog(weight: WeightEntity?, onDismiss: () -> Unit, onSave: (Long) -> Unit, onDelete: () -> Unit) {
     var input by remember(weight) { mutableStateOf(weight?.let { Metrics.kg(it.grams) } ?: "") }
     val grams = Metrics.weightGrams(input)
-    AlertDialog(onDismissRequest = onDismiss, containerColor = Surface, title = { Text("Weight") }, text = {
+    AlertDialog(onDismissRequest = onDismiss, containerColor = SurfaceColor, title = { Text("Weight") }, text = {
         OutlinedTextField(value = input, onValueChange = { input = it }, singleLine = true, label = { Text("kg") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
     }, confirmButton = { TextButton(enabled = grams != null, onClick = { grams?.let(onSave) }) { Text("Save") } },

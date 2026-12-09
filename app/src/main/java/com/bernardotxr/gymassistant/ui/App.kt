@@ -49,7 +49,7 @@ fun GymAssistantApp(vm: GymViewModel = viewModel()) {
             snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = {
                 if (page is Page.Calendar || page is Page.Analysis) {
-                    NavigationBar(containerColor = Surface, contentColor = PrimaryText, tonalElevation = 0.dp, modifier = Modifier.height(72.dp)) {
+                    NavigationBar(containerColor = SurfaceColor, contentColor = PrimaryText, tonalElevation = 0.dp, modifier = Modifier.height(72.dp)) {
                         val colors = NavigationBarItemDefaults.colors(selectedIconColor = PrimaryText, selectedTextColor = PrimaryText,
                             unselectedIconColor = MutedText, unselectedTextColor = MutedText, indicatorColor = SurfaceRaised)
                         NavigationBarItem(selected = page is Page.Calendar, onClick = { page = Page.Calendar }, icon = { Icon(Icons.Default.CalendarMonth, null) }, label = { Text("Calendar") }, colors = colors)
@@ -78,7 +78,7 @@ fun GymAssistantApp(vm: GymViewModel = viewModel()) {
             }
         }
         if (showSessionType) {
-            AlertDialog(onDismissRequest = { showSessionType = false }, containerColor = Surface,
+            AlertDialog(onDismissRequest = { showSessionType = false }, containerColor = SurfaceColor,
                 title = { Text("Add session") }, text = {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         ChoiceRow(Icons.Default.FitnessCenter, "Gym") { showSessionType = false; page = Page.Gym(selectedDate, null) }
@@ -93,13 +93,13 @@ fun GymAssistantApp(vm: GymViewModel = viewModel()) {
                 onDelete = { vm.deleteWeight(selectedDate); showWeight = false })
         }
         confirmDelete?.let { item ->
-            AlertDialog(onDismissRequest = { confirmDelete = null }, containerColor = Surface, title = { Text("Delete session?") },
+            AlertDialog(onDismissRequest = { confirmDelete = null }, containerColor = SurfaceColor, title = { Text("Delete session?") },
                 text = { Text("This entry will be removed.", color = SecondaryText) },
                 confirmButton = { TextButton(onClick = { vm.deleteSession(item.session.id); confirmDelete = null }) { Text("Delete") } },
                 dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("Cancel") } })
         }
         if (showSettings) {
-            AlertDialog(onDismissRequest = { showSettings = false }, containerColor = Surface, title = { Text("Settings") }, text = {
+            AlertDialog(onDismissRequest = { showSettings = false }, containerColor = SurfaceColor, title = { Text("Settings") }, text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     ChoiceRow(Icons.Default.FileDownload, "Export backup") { showSettings = false; export.launch("Gym-Assistant-backup.json") }
                     ChoiceRow(Icons.Default.FileUpload, "Import backup") { showSettings = false; confirmImport = true }
@@ -109,7 +109,7 @@ fun GymAssistantApp(vm: GymViewModel = viewModel()) {
             }, confirmButton = { TextButton(onClick = { showSettings = false }) { Text("Close") } })
         }
         if (confirmImport) {
-            AlertDialog(onDismissRequest = { confirmImport = false }, containerColor = Surface, title = { Text("Import backup?") },
+            AlertDialog(onDismissRequest = { confirmImport = false }, containerColor = SurfaceColor, title = { Text("Import backup?") },
                 text = { Text("The backup will replace the entries currently on this phone.", color = SecondaryText) },
                 confirmButton = { TextButton(onClick = { confirmImport = false; open.launch(arrayOf("application/json", "text/*")) }) { Text("Choose file") } },
                 dismissButton = { TextButton(onClick = { confirmImport = false }) { Text("Cancel") } })
