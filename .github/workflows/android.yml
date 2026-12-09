@@ -48,17 +48,14 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: |
-            gradle --no-daemon :app:connectedDebugAndroidTest
-            adb shell am start -W -n com.bernardotxr.gymassistant/.MainActivity
-            mkdir -p dist
-            adb shell screencap -p /sdcard/gym-assistant.png
-            adb pull /sdcard/gym-assistant.png dist/screenshot.png
+            gradle --no-daemon :app:connectedDebugAndroidTest; result=$?; mkdir -p dist; cp -R app/build/outputs/androidTest-results/connected/debug dist/test-results 2>/dev/null || true; adb shell am start -W -n com.bernardotxr.gymassistant/.MainActivity || true; adb shell screencap -p /sdcard/gym-assistant.png || true; adb pull /sdcard/gym-assistant.png dist/screenshot.png || true; exit $result
       - name: Prepare unsigned aligned APK and signer
         run: |
           mkdir -p dist
           $ANDROID_HOME/build-tools/35.0.0/zipalign -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk dist/Gym-Assistant-unsigned.apk
           cp $ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar dist/apksigner.jar
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: android-build
           path: dist/*
