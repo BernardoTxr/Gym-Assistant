@@ -30,7 +30,7 @@ class LoggingTest {
         app.onNodeWithText("Session").performClick()
         app.onNodeWithText("Cardio").performClick()
         app.onNodeWithText("Minutes").performTextInput("30")
-        app.onNodeWithText("Kilometres").performTextInput("5")
+        app.onNodeWithText("Kilometres").performScrollTo().performTextInput("5")
         app.onNodeWithText("6:00 /km").assertExists()
         app.onNodeWithText("Save session").performScrollTo().performClick()
         app.waitUntil(10000) { app.onAllNodesWithContentDescription("Delete Run session").fetchSemanticsNodes().isNotEmpty() }

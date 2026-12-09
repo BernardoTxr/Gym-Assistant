@@ -62,10 +62,6 @@ class GymViewModel(application: Application) : AndroidViewModel(application) {
             }
             Backup.decode(bytes)
         }
-        db.withTransaction {
-            dao.clearSessions(); dao.clearWeights()
-            backup.sessions.forEach { dao.putSession(it.session); dao.putExercises(it.exercises) }
-            backup.weights.forEach { dao.putWeight(it) }
-        }
+        Backup.restore(db, backup)
     }
 }

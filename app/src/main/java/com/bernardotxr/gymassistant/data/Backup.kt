@@ -1,11 +1,20 @@
 package com.bernardotxr.gymassistant.data
 
+import androidx.room.withTransaction
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
 
 object Backup {
     data class Data(val sessions: List<SessionWithExercises>, val weights: List<WeightEntity>)
+
+    suspend fun restore(db: GymDatabase, backup: Data) = db.withTransaction {
+        val dao = db.dao()
+        dao.clearSessions()
+        dao.clearWeights()
+        backup.sessions.forEach { dao.putSession(it.session); dao.putExercises(it.exercises) }
+        backup.weights.forEach { dao.putWeight(it) }
+    }
 
     fun encode(sessions: List<SessionWithExercises>, weights: List<WeightEntity>): String {
         val ss = JSONArray()
