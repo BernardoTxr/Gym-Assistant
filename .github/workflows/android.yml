@@ -8,7 +8,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Publish project source
@@ -20,7 +20,7 @@ jobs:
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add -A
             if ! git diff --cached --quiet; then
-              git commit -m 'Add Android app source'
+              git commit -m 'Update Android app source'
               git push
             fi
           fi
@@ -35,6 +35,24 @@ jobs:
         run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Test, lint, and build
         run: gradle --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Exercise app on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            gradle --no-daemon :app:connectedDebugAndroidTest
+            adb shell am start -W -n com.bernardotxr.gymassistant/.MainActivity
+            mkdir -p dist
+            adb shell screencap -p /sdcard/gym-assistant.png
+            adb pull /sdcard/gym-assistant.png dist/screenshot.png
       - name: Prepare unsigned aligned APK and signer
         run: |
           mkdir -p dist
